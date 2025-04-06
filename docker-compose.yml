@@ -1,49 +1,18 @@
 version: "3.7"
 services:
-  traefik:
-    image: traefik:v2.1
-    command: --api.insecure=true --providers.docker
-    ports:
-      - "80:80"
-      - "8080:8080"
-    volumes:
-      - /var/run/docker.sock:/var/run/docker.sock
-
-  mysql:
-    image: baijunyao/mysql:8.0
-    container_name: laravel-bjyblog-mysql
-    environment:
-      - MYSQL_ROOT_PASSWORD=laravel_bjyblog
-      - MYSQL_DATABASE=laravel_bjyblog
-      - MYSQL_USER=root
-      - MYSQL_PASSWORD=laravel_bjyblog
-    volumes:
-      - mysql:/var/lib/mysql
-    labels:
-      - traefik.enable=false
-
-  redis:
-    image: redis:5
-    container_name: laravel-bjyblog-redis
-    labels:
-      - traefik.enable=false
-
   nginx:
     image: baijunyao/nginx:1.19
-    container_name: laravel-bjyblog-nginx
     volumes:
       - .:/app
-      - ./deploy/docker/nginx/laravel-bjyblog.conf:/etc/nginx/conf.d/laravel-bjyblog.conf
-    labels:
-      - traefik.port=80
-      - "traefik.http.routers.laravel-bjyblog-nginx.rule=Host(`laravel-bjyblog.test`)"
+      - ./deploy/docker/nginx/default.conf:/etc/nginx/conf.d/default.conf
+    ports:
+      - "80:80"
     environment:
       FASTCGI_PASS: php:9000
       DOCUMENT_ROOT: /app/public
 
   php:
     image: baijunyao/php:8.1-${APP_ENV}
-    container_name: laravel-bjyblog-php
     tty: true
     volumes:
       - .:/app
@@ -51,12 +20,23 @@ services:
     environment:
       REDIS_HOST: redis
       DB_HOST: mysql
-    labels:
-      - traefik.enable=false
+
+  mysql:
+    image: baijunyao/mysql:8.0
+    environment:
+      - MYSQL_ALLOW_EMPTY_PASSWORD=yes
+      - MYSQL_USER=root
+      - MYSQL_DATABASE=laravel_bjyblog
+      - MYSQL_ROOT_PASSWORD=
+      - MYSQL_PASSWORD=
+    volumes:
+      - mysql:/var/lib/mysql
+
+  redis:
+    image: redis:5
 
   elasticsearch:
     image: baijunyao/elasticsearch:7.6
-    container_name: laravel-bjyblog-elasticsearch
     environment:
       - discovery.type=single-node
 

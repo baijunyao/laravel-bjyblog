@@ -4,7 +4,7 @@
         "Read more about it at https://getcomposer.org/doc/01-basic-usage.md#installing-dependencies",
         "This file is @generated automatically"
     ],
-    "content-hash": "48a63aaa6a94b686ff7b7bdd26426390",
+    "content-hash": "766275f912cce8f573bf59fa479c5d95",
     "packages": [
         {
             "name": "algolia/algoliasearch-client-php",
@@ -10705,6 +10705,68 @@
             "time": "2021-08-23T07:54:35+00:00"
         },
         {
+            "name": "baijunyao/laravel-docker-compose",
+            "version": "v0.1.1",
+            "source": {
+                "type": "git",
+                "url": "https://github.com/baijunyao/laravel-docker-compose.git",
+                "reference": "f68242b91f8cf8d05c06934b2e0327c4193ddedd"
+            },
+            "dist": {
+                "type": "zip",
+                "url": "https://api.github.com/repos/baijunyao/laravel-docker-compose/zipball/f68242b91f8cf8d05c06934b2e0327c4193ddedd",
+                "reference": "f68242b91f8cf8d05c06934b2e0327c4193ddedd",
+                "shasum": "",
+                "mirrors": [
+                    {
+                        "url": "https://mirrors.aliyun.com/composer/dists/%package%/%reference%.%type%",
+                        "preferred": true
+                    }
+                ]
+            },
+            "require": {
+                "illuminate/console": "^9.0|^10.0",
+                "illuminate/support": "^9.0|^10.0"
+            },
+            "require-dev": {
+                "baijunyao/php-cs-fixer-config": "^0.1.0"
+            },
+            "type": "library",
+            "extra": {
+                "laravel": {
+                    "providers": [
+                        "Baijunyao\\LaravelDockerCompose\\LaravelDockerComposeServiceProvider"
+                    ]
+                }
+            },
+            "autoload": {
+                "psr-4": {
+                    "Baijunyao\\LaravelDockerCompose\\": "src/"
+                }
+            },
+            "notification-url": "https://packagist.org/downloads/",
+            "license": [
+                "MIT"
+            ],
+            "authors": [
+                {
+                    "name": "baijunyao",
+                    "email": "baijunyao@baijunyao.com"
+                }
+            ],
+            "description": "Docker compose for laravel",
+            "keywords": [
+                "compose",
+                "docker",
+                "laravel"
+            ],
+            "support": {
+                "issues": "https://github.com/baijunyao/laravel-docker-compose/issues",
+                "source": "https://github.com/baijunyao/laravel-docker-compose/tree/v0.1.1"
+            },
+            "time": "2023-08-30T15:15:31+00:00"
+        },
+        {
             "name": "baijunyao/laravel-test-support",
             "version": "v8.2.0",
             "source": {
@@ -15124,5 +15186,5 @@
     "platform-overrides": {
         "php": "8.0.2"
     },
-    "plugin-api-version": "2.3.0"
+    "plugin-api-version": "2.6.0"
 }

@@ -48,6 +48,7 @@
         "ytake/laravel-fluent-logger": "dev-main#de6041edab0617d876f99c9c1a58033787f4a890"
     },
     "require-dev": {
+        "baijunyao/laravel-docker-compose": "^0.1.1",
         "baijunyao/laravel-test-support": "^8.0",
         "baijunyao/php-cs-fixer-config": "^0.2.0",
         "barryvdh/laravel-ide-helper": "^2.4",
