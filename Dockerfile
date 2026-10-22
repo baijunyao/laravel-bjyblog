@@ -1,4 +1,4 @@
-FROM php:7.2
+FROM php:8.2
 
 MAINTAINER baijunyao <baijunyao@baijunyao.com>
 

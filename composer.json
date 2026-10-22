@@ -13,7 +13,7 @@
         }
     ],
     "require": {
-        "php": "^8.0.2",
+        "php": "^8.2",
         "algolia/algoliasearch-client-php": "^2.5",
         "baidu/aip-sdk": "dev-master#84e5936eb6426b4cc9d9a96848568b9dd527b4a0",
         "baijunyao/laravel-restful": "^6.1",
@@ -22,6 +22,7 @@
         "composer/semver": "^3.0",
         "davejamesmiller/laravel-breadcrumbs": "^5.3",
         "doctrine/dbal": "^2.5",
+        "ezyang/htmlpurifier": "^4.16",
         "graham-campbell/markdown": "14.0.x-dev",
         "guzzlehttp/guzzle": "^7.2",
         "iidestiny/laravel-filesystem-oss": "^3.1",
@@ -54,6 +55,7 @@
         "barryvdh/laravel-ide-helper": "^2.4",
         "fakerphp/faker": "^1.9.1",
         "filp/whoops": "^2.0",
+        "friendsofphp/php-cs-fixer": "^3.15.1",
         "mockery/mockery": "^1.4.4",
         "nunomaduro/collision": "^6.1",
         "nunomaduro/larastan": "^2.0",
@@ -125,7 +127,7 @@
         "preferred-install": "dist",
         "sort-packages": true,
         "platform": {
-            "php": "8.0.2"
+            "php": "8.2.0"
         },
         "process-timeout": 0
     },
