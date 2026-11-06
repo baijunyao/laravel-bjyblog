@@ -119,8 +119,16 @@ return [
         ],
 
         'fluent' => [
-            'driver' => 'fluent',
+            'driver' => 'monolog',
             'level' => 'debug',
+            'tap' => [App\Logging\FluentdFallback::class],
+            'handler' => Monolog\Handler\SocketHandler::class,
+            'handler_with' => [
+                'connectionString' => 'tcp://'.env('FLUENTD_HOST', 'fluentd-service').':'.env('FLUENTD_PORT', 24224),
+                'connectionTimeout' => 3.0,
+                'writingTimeout' => 3.0,
+            ],
+            'formatter' => App\Logging\FluentdFormatter::class,
         ],
     ],
 

@@ -9,7 +9,7 @@ use App\Models\Schemas\FriendSchema;
 class Friend extends FriendSchema
 {
     /**
-     * @var array<int,string>
+     * @var list<string>
      */
     protected $fillable = [
         'name',

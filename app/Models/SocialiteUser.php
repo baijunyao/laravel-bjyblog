@@ -13,7 +13,7 @@ class SocialiteUser extends SocialiteUserSchema
     use CanLike;
 
     /**
-     * @var array<int,string>
+     * @var list<string>
      */
     protected $fillable = [
         'socialite_client_id',
@@ -32,6 +32,9 @@ class SocialiteUser extends SocialiteUserSchema
         'deleted_at',
     ];
 
+    /**
+     * @return BelongsTo<SocialiteClient, $this>
+     */
     public function socialiteClient(): BelongsTo
     {
         return $this->belongsTo(SocialiteClient::class);

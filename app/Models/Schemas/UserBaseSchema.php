@@ -12,11 +12,15 @@ use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\SoftDeletes;
 use Illuminate\Foundation\Auth\Access\Authorizable;
 use Illuminate\Notifications\Notifiable;
+use Laravel\Passport\Contracts\OAuthenticatable;
 use Laravel\Passport\HasApiTokens;
 
-abstract class UserBaseSchema extends BaseSchema implements AuthenticatableContract, AuthorizableContract
+abstract class UserBaseSchema extends BaseSchema implements AuthenticatableContract, AuthorizableContract, OAuthenticatable
 {
-    use Authenticatable, Authorizable, Notifiable, HasApiTokens, HasFactory, SoftDeletes;
+    use Authenticatable, Authorizable, Notifiable, HasApiTokens, SoftDeletes;
+
+    /** @use HasFactory<\Illuminate\Database\Eloquent\Factories\Factory<static>> */
+    use HasFactory;
 
     /**
      * Prepare a date for array / JSON serialization.

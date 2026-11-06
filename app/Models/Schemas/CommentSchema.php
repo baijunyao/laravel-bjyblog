@@ -19,13 +19,13 @@ namespace App\Models\Schemas;
  * @property \Illuminate\Support\Carbon|null $updated_at
  * @property \Illuminate\Support\Carbon|null $deleted_at
  * @property-read \App\Models\Article|null $article
- * @property-read \Kalnoy\Nestedset\Collection|Comment[] $children
- * @property-read Comment|null $parent
- * @property-read Comment|null $parentComment
+ * @property-read \Kalnoy\Nestedset\Collection<int, \App\Models\Comment> $children
+ * @property-read \App\Models\Comment|null $parent
+ * @property-read \App\Models\Comment|null $parentComment
  * @property-read \App\Models\SocialiteUser|null $socialiteUser
  *
- * @method static \Kalnoy\Nestedset\Collection|static[] all($columns = ['*'])
- * @method static \Kalnoy\Nestedset\Collection|static[] get($columns = ['*'])
+ * @method static \Kalnoy\Nestedset\Collection<int, static> all($columns = ['*'])
+ * @method static \Kalnoy\Nestedset\Collection<int, static> get($columns = ['*'])
  *
  * @mixin \Eloquent
  */

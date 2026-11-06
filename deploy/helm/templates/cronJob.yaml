@@ -1,5 +1,6 @@
+{{- $cronJobApiVersion := ternary "batch/v1" "batch/v1beta1" (semverCompare ">=1.21-0" .Capabilities.KubeVersion.Version) }}
 {{- if .Values.oss.enabled }}
-apiVersion: batch/v1beta1
+apiVersion: {{ $cronJobApiVersion }}
 kind: CronJob
 metadata:
   name: upload-backup-to-oss
@@ -40,7 +41,7 @@ spec:
 ---
 {{- end }}
 
-apiVersion: batch/v1beta1
+apiVersion: {{ $cronJobApiVersion }}
 kind: CronJob
 metadata:
   name: generate-sitemap
@@ -55,7 +56,7 @@ spec:
         spec:
           containers:
             - name: php
-              image: {{ if eq .Values.container_registry "Aliyun" }}registry.cn-beijing.aliyuncs.com/{{ end }}baijunyao/php:8.2-fpm-{{ .Values.env }}
+              image: {{ if eq .Values.container_registry "Aliyun" }}registry.cn-beijing.aliyuncs.com/{{ end }}baijunyao/php:8.3-fpm-{{ .Values.env }}
               command: ["php", "artisan", "bjyblog:generate-sitemap"]
               volumeMounts:
                 - mountPath: /app
@@ -68,7 +69,7 @@ spec:
 
 ---
 
-apiVersion: batch/v1beta1
+apiVersion: {{ $cronJobApiVersion }}
 kind: CronJob
 metadata:
   name: database-backup
@@ -100,7 +101,7 @@ spec:
 
 ---
 
-apiVersion: batch/v1beta1
+apiVersion: {{ $cronJobApiVersion }}
 kind: CronJob
 metadata:
   name: site-backup

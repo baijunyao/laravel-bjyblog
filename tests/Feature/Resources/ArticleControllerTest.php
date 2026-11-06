@@ -4,19 +4,8 @@ declare(strict_types=1);
 
 namespace Tests\Feature\Resources;
 
-use Baijunyao\LaravelTestSupport\Restful\TestDestroy;
-use Baijunyao\LaravelTestSupport\Restful\TestForceDelete;
-use Baijunyao\LaravelTestSupport\Restful\TestIndex;
-use Baijunyao\LaravelTestSupport\Restful\TestRestore;
-use Baijunyao\LaravelTestSupport\Restful\TestShow;
-use Baijunyao\LaravelTestSupport\Restful\TestStore;
-use Baijunyao\LaravelTestSupport\Restful\TestUpdate;
-
-class ArticleControllerTest extends TestCase
-{
-    use TestIndex, TestShow, TestStore, TestUpdate, TestDestroy, TestRestore, TestForceDelete;
-
-    protected $storeData     = [
+beforeEach(function () {
+    $this->storeData = [
         'category_id' => 1,
         'title'       => 'title',
         'author'      => 'baijunyao',
@@ -26,7 +15,7 @@ class ArticleControllerTest extends TestCase
         'description' => '',
         'cover'       => '',
     ];
-    protected $updateData = [
+    $this->updateData = [
         'category_id' => 1,
         'title'       => 'updated title',
         'author'      => 'updated baijunyao',
@@ -36,14 +25,39 @@ class ArticleControllerTest extends TestCase
         'description' => 'updated description',
         'cover'       => '/updated.jpg',
     ];
+});
 
-    public function testUpdateClearDescription(): void
-    {
-        $article                = $this->updateData;
-        $article['description'] = '';
+test('testIndex', function () {
+    $this->snapshotIndex($this->parameter);
+});
 
-        $this->assertResponse(
-            $this->putJson(route($this->getRoute() . '.update', $this->updateId), $article)
-        );
-    }
-}
+test('testShow', function () {
+    $this->snapshotShow($this->showId, $this->parameter);
+});
+
+test('testStore', function () {
+    $this->snapshotStore($this->storeData);
+});
+
+test('testUpdate', function () {
+    $this->snapshotUpdate($this->updateId, $this->updateData);
+});
+
+test('testDestroy', function () {
+    $this->snapshotDelete($this->destroyId);
+});
+
+test('testRestore', function () {
+    $this->snapshotRestore($this->restoreId);
+});
+
+test('testForceDelete', function () {
+    $this->snapshotForceDelete($this->forceDeleteId);
+});
+
+test('testUpdateClearDescription', function () {
+    $article                = $this->updateData;
+    $article['description'] = '';
+
+    expect($this->putJson(route($this->getRoute() . '.update', $this->updateId), $article))->toMatchSnapshot();
+});

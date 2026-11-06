@@ -27,7 +27,7 @@ class ComposerServiceProvider extends ServiceProvider
     /**
      * Bootstrap the application services.
      *
-     * @throws \Exception
+     * @throws Exception
      *
      * @return void
      */
@@ -58,6 +58,31 @@ class ComposerServiceProvider extends ServiceProvider
         /** @var string $tencent_cloud_project_id */
         $tencent_cloud_project_id                    = $config['services.tencent_cloud.project_id'] ?? '';
         $config['services.tencent_cloud.project_id'] = (int) $tencent_cloud_project_id;
+
+        // Keep existing database settings while using the new OSS driver's config names.
+        foreach (['oss_backups', 'oss_uploads'] as $disk) {
+            foreach (['access_key' => 'access_key_id', 'secret_key' => 'access_key_secret', 'root' => 'prefix', 'isCName' => 'is_cname'] as $old => $new) {
+                $key = "filesystems.disks.{$disk}.{$old}";
+
+                if ($config->has($key)) {
+                    $config["filesystems.disks.{$disk}.{$new}"] = $config->pull($key);
+                }
+            }
+        }
+
+        foreach (['oss_backups', 'oss_uploads'] as $disk) {
+            $endpointKey = "filesystems.disks.{$disk}.endpoint";
+            $endpoint    = $config->get($endpointKey);
+
+            if (is_string($endpoint) && preg_match('#^https?://#', $endpoint)) {
+                $config["filesystems.disks.{$disk}.use_ssl"] = str_starts_with($endpoint, 'https://');
+                $config[$endpointKey]                        = preg_replace('#^https?://#', '', rtrim($endpoint, '/'));
+            }
+
+            if ($config->get("filesystems.disks.{$disk}.is_cname")) {
+                $config["filesystems.disks.{$disk}.domain"] = $config->get($endpointKey);
+            }
+        }
 
         // 动态替换 /config 目录下的配置项
         config($config->toArray());

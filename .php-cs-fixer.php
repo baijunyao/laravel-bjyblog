@@ -19,4 +19,18 @@ $finder = Finder::create()
     ->notPath('server.php')
     ->in(__DIR__);
 
-return (new Config())->setFinder($finder);
+$config = (new Config())->setFinder($finder);
+
+return $config->setRules(array_replace($config->getRules(), [
+    'new_with_parentheses'       => ['anonymous_class' => true],
+    'fully_qualified_strict_types' => ['phpdoc_tags' => []],
+    'static_lambda'              => false,
+    'no_useless_else'            => false,
+    'modernize_strpos'           => false,
+    'no_superfluous_phpdoc_tags' => [
+        'allow_mixed'         => true,
+        'allow_unused_params' => true,
+        'remove_inheritdoc'   => false,
+    ],
+    'trailing_comma_in_multiline' => ['elements' => ['arrays']],
+]));

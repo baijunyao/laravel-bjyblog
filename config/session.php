@@ -198,4 +198,7 @@ return [
 
     'same_site' => 'lax',
 
+    // Preserve sessions created before the Laravel 13 upgrade.
+    'serialization' => 'php',
+
 ];

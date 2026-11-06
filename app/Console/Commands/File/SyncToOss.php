@@ -33,24 +33,26 @@ class SyncToOss extends Command
 
         $local_file_paths = $local_disk->allFiles('uploads');
 
+        $status = self::SUCCESS;
+
         foreach ($local_file_paths as $local_file_path) {
-            $need_sync = false;
-
-            if ($oss_disk->has($local_file_path)) {
-                if ($local_disk->getTimestamp($local_file_path) > $oss_disk->getTimestamp($local_file_path)) {
-                    $need_sync = true;
-                }
-            } else {
-                $need_sync = true;
+            if ($oss_disk->fileExists($local_file_path)
+                && $local_disk->lastModified($local_file_path) <= $oss_disk->lastModified($local_file_path)) {
+                continue;
             }
 
-            if ($need_sync) {
-                $oss_disk->put($local_file_path, $local_disk->get($local_file_path));
+            $contents = $local_disk->get($local_file_path);
 
-                $this->info('Uploaded file: ' . $local_file_path);
+            if ($contents === null || $oss_disk->put($local_file_path, $contents) === false) {
+                $this->error('Could not sync file: ' . $local_file_path);
+                $status = self::FAILURE;
+
+                continue;
             }
+
+            $this->info('Uploaded file: ' . $local_file_path);
         }
 
-        return 0;
+        return $status;
     }
 }

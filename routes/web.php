@@ -13,6 +13,7 @@ use App\Http\Controllers\Home\OpenSourceController;
 use App\Http\Controllers\Home\SiteController;
 use App\Http\Controllers\Home\SocialiteUserController;
 use App\Http\Controllers\Home\TagController;
+use Illuminate\Support\Facades\Route;
 
 // Home 模块
 Route::name('home.')->group(function () {

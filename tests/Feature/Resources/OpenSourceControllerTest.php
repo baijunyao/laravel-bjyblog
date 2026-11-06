@@ -4,30 +4,53 @@ declare(strict_types=1);
 
 namespace Tests\Feature\Resources;
 
-use Baijunyao\LaravelTestSupport\Restful\TestDestroy;
-use Baijunyao\LaravelTestSupport\Restful\TestForceDelete;
-use Baijunyao\LaravelTestSupport\Restful\TestIndex;
-use Baijunyao\LaravelTestSupport\Restful\TestRestore;
-use Baijunyao\LaravelTestSupport\Restful\TestShow;
-use Baijunyao\LaravelTestSupport\Restful\TestStore;
-use Baijunyao\LaravelTestSupport\Restful\TestStoreValidation;
-use Baijunyao\LaravelTestSupport\Restful\TestUpdate;
-use Baijunyao\LaravelTestSupport\Restful\TestUpdateValidation;
-
-class OpenSourceControllerTest extends TestCase
-{
-    use TestIndex, TestShow, TestStore, TestStoreValidation, TestUpdate, TestUpdateValidation, TestDestroy, TestRestore, TestForceDelete;
-
-    protected $restoreId     = 9;
-    protected $forceDeleteId = 9;
-    protected $storeData     = [
+beforeEach(function () {
+    $this->restoreId     = 9;
+    $this->forceDeleteId = 9;
+    $this->storeData     = [
         'sort' => 10,
         'type' => 1,
         'name' => 'store/store',
     ];
-    protected $updateData = [
+    $this->updateData = [
         'sort' => 11,
         'type' => 2,
         'name' => 'update/update',
     ];
-}
+});
+
+test('testIndex', function () {
+    $this->snapshotIndex($this->parameter);
+});
+
+test('testShow', function () {
+    $this->snapshotShow($this->showId, $this->parameter);
+});
+
+test('testStore', function () {
+    $this->snapshotStore($this->storeData);
+});
+
+test('testStoreValidation', function () {
+    $this->snapshotStoreValidation();
+});
+
+test('testUpdate', function () {
+    $this->snapshotUpdate($this->updateId, $this->updateData);
+});
+
+test('testUpdateValidation', function () {
+    $this->snapshotUpdate($this->updateId, []);
+});
+
+test('testDestroy', function () {
+    $this->snapshotDelete($this->destroyId);
+});
+
+test('testRestore', function () {
+    $this->snapshotRestore($this->restoreId);
+});
+
+test('testForceDelete', function () {
+    $this->snapshotForceDelete($this->forceDeleteId);
+});

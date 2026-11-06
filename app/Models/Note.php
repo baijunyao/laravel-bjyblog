@@ -9,7 +9,7 @@ use App\Models\Schemas\NoteSchema;
 class Note extends NoteSchema
 {
     /**
-     * @var array<int,string>
+     * @var list<string>
      */
     protected $fillable = [
         'content',

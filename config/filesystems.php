@@ -58,22 +58,24 @@ return [
 
         'oss_backups' => [
             'driver' => 'oss',
-            'root' => '',
-            'access_key' => '',
-            'secret_key' => '',
+            'prefix' => '',
+            'access_key_id' => '',
+            'access_key_secret' => '',
             'endpoint' => '',
             'bucket' => '',
-            'isCName' => false,
+            'is_cname' => false,
+            'use_ssl' => true,
         ],
 
         'oss_uploads' => [
             'driver' => 'oss',
-            'root' => '',
-            'access_key' => '',
-            'secret_key' => '',
+            'prefix' => '',
+            'access_key_id' => '',
+            'access_key_secret' => '',
             'endpoint' => '',
             'bucket' => '',
-            'isCName' => false,
+            'is_cname' => false,
+            'use_ssl' => true,
         ],
     ],
 

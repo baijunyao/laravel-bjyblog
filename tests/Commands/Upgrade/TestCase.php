@@ -63,15 +63,14 @@ abstract class TestCase extends \Tests\Commands\TestCase
         $this->artisan('migrate');
         $this->artisan('db:seed');
 
+        // The schema is restored already; historical table names no longer exist.
+        DB::flushQueryLog();
+
         parent::tearDown();
     }
 
     public function dropAllTables()
     {
-        $tables = $this->app['db']->connection()->getDoctrineSchemaManager()->listTableNames();
-
-        foreach ($tables as $table) {
-            $this->app['db']->statement("DROP TABLE $table");
-        }
+        $this->app['db']->connection()->getSchemaBuilder()->dropAllTables();
     }
 }

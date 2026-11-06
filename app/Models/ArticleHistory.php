@@ -10,7 +10,7 @@ use Illuminate\Database\Eloquent\Relations\BelongsTo;
 class ArticleHistory extends ArticleHistorySchema
 {
     /**
-     * @var array<int,string>
+     * @var list<string>
      */
     protected $fillable = [
         'article_id',
@@ -20,6 +20,9 @@ class ArticleHistory extends ArticleHistorySchema
         'deleted_at',
     ];
 
+    /**
+     * @return BelongsTo<Article, $this>
+     */
     public function article(): BelongsTo
     {
         return $this->belongsTo(Article::class);

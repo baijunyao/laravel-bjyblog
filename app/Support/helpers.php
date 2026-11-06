@@ -110,10 +110,10 @@ if (!function_exists('mail_is_configured')) {
 
 if (!function_exists('get_image_paths_from_html')) {
     /**
-     * @throws \PHPHtmlParser\Exceptions\ChildNotFoundException
-     * @throws \PHPHtmlParser\Exceptions\CircularException
-     * @throws \PHPHtmlParser\Exceptions\NotLoadedException
-     * @throws \PHPHtmlParser\Exceptions\StrictException
+     * @throws PHPHtmlParser\Exceptions\ChildNotFoundException
+     * @throws PHPHtmlParser\Exceptions\CircularException
+     * @throws PHPHtmlParser\Exceptions\NotLoadedException
+     * @throws PHPHtmlParser\Exceptions\StrictException
      *
      * @return array<int,string>
      */
@@ -121,7 +121,7 @@ if (!function_exists('get_image_paths_from_html')) {
     {
         $dom = new Dom();
         $dom->loadStr($html);
-        /** @var \PHPHtmlParser\Dom\HtmlNode[] $image_tags */
+        /** @var Dom\HtmlNode[] $image_tags */
         $image_tags  = $dom->find('img');
         $image_paths = [];
 
@@ -142,7 +142,7 @@ if (!function_exists('translate')) {
      *
      * @param array<string,string> $replace
      */
-    function translate(string $key, $replace = [], string $locale = null): string
+    function translate(string $key, $replace = [], ?string $locale = null): string
     {
         $result = __($key, $replace, $locale);
 

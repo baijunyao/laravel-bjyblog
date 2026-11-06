@@ -51,7 +51,7 @@ class Comment implements Rule
             ->orderBy('created_at', 'desc')
             ->value('created_at');
 
-        if ($socialite_user->is_admin !== 1 && $last_comment_date !== null && $last_comment_date->diffInMinutes() === 0) {
+        if ($socialite_user->is_admin !== 1 && $last_comment_date !== null && $last_comment_date->diffInMinutes(null, true) < 1) {
             $this->message = translate('Comments are too frequent, please try again later.');
 
             return false;

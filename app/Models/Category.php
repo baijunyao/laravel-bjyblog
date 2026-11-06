@@ -11,7 +11,7 @@ use Str;
 class Category extends CategorySchema
 {
     /**
-     * @var array<int,string>
+     * @var list<string>
      */
     protected $fillable = [
         'name',
@@ -24,6 +24,9 @@ class Category extends CategorySchema
 
     /**
      * 一对多关联文章
+     */
+    /**
+     * @return HasMany<Article, $this>
      */
     public function articles(): HasMany
     {

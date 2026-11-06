@@ -54,6 +54,42 @@ class CommentControllerTest extends TestCase
             ->assertStatus(302);
     }
 
+    public function testStoreWithinOneMinute()
+    {
+        Comment::where('socialite_user_id', 1)->update([
+            'created_at' => Date::now()->subSeconds(59),
+        ]);
+
+        $this->loginByUserId(1)->post('/comments', [
+            'article_id' => 1,
+            'parent_id'  => 0,
+            'content'    => 'A comment within one minute',
+        ])->assertSessionHasErrors('content');
+
+        $this->assertDatabaseMissing('comments', [
+            'content' => 'A comment within one minute',
+        ]);
+    }
+
+    public function testStoreAfterOneMinute()
+    {
+        Notification::fake();
+
+        Comment::where('socialite_user_id', 1)->update([
+            'created_at' => Date::now()->subMinute(),
+        ]);
+
+        $this->loginByUserId(1)->post('/comments', [
+            'article_id' => 1,
+            'parent_id'  => 0,
+            'content'    => 'A comment after one minute',
+        ])->assertOk();
+
+        $this->assertDatabaseHas('comments', [
+            'content' => 'A comment after one minute',
+        ]);
+    }
+
     public function testStoreReply()
     {
         Notification::fake();

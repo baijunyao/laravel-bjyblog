@@ -5,12 +5,13 @@ declare(strict_types=1);
 namespace App\Models;
 
 use App\Models\Schemas\TagSchema;
+use Illuminate\Database\Eloquent\Relations\BelongsToMany;
 use Str;
 
 class Tag extends TagSchema
 {
     /**
-     * @var array<int,string>
+     * @var list<string>
      */
     protected $fillable = [
         'name',
@@ -26,6 +27,9 @@ class Tag extends TagSchema
      * 关联文章表
      *
      * @return \Illuminate\Database\Eloquent\Relations\BelongsToMany
+     */
+    /**
+     * @return BelongsToMany<Article, $this>
      */
     public function articles()
     {

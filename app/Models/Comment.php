@@ -11,13 +11,17 @@ use Str;
 
 /**
  * @property int|null $parent_id
+ * @property string   $sub_content
+ * @property-read Article $article
+ * @property-read SocialiteUser $socialiteUser
+ * @property-read Comment $parentComment
  */
 class Comment extends CommentSchema
 {
     use NodeTrait;
 
     /**
-     * @var array<int,string>
+     * @var list<string>
      */
     protected $fillable = [
         'socialite_user_id',
@@ -42,16 +46,25 @@ class Comment extends CommentSchema
         $this->attributes['content'] = static::imageToUbb($value);
     }
 
+    /**
+     * @return BelongsTo<Article, $this>
+     */
     public function article(): BelongsTo
     {
         return $this->belongsTo(Article::class)->withDefault();
     }
 
+    /**
+     * @return BelongsTo<SocialiteUser, $this>
+     */
     public function socialiteUser(): BelongsTo
     {
         return $this->belongsTo(SocialiteUser::class)->withDefault();
     }
 
+    /**
+     * @return BelongsTo<Comment, $this>
+     */
     public function parentComment(): BelongsTo
     {
         return $this->belongsTo(self::class, 'parent_id', 'id')->withDefault();
@@ -87,7 +100,7 @@ class Comment extends CommentSchema
     }
 
     /**
-     * @return \Kalnoy\Nestedset\Collection<\App\Models\Comment>
+     * @return \Kalnoy\Nestedset\Collection<int, static>
      */
     public function getLatestComments(int $number)
     {

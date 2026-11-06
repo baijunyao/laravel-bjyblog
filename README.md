@@ -9,8 +9,9 @@
 
 ## Laravel PHP and MySQL Compatibility
 
-| Blog      | Laravel | PHP         | MySQL |
-|-----------|---------|-------------| --- |
+| Blog      | Laravel | PHP         | MySQL     |
+|-----------|---------|-------------| ----------|
+| v18       | 13      | 8.3.36+     | 5.7 - 8.0 |
 | v17       | 9       | 8.0.2 - 8.1 | 5.6 - 8.0 |
 | v15 - v16 | 8       | 8.0 - 8.1   | 5.6 - 8.0 |
 | v14       | 8       | 7.3 - 7.4   | 5.6 - 8.0 |
@@ -30,10 +31,10 @@
 
 ## Testing
 
-Run the tests with
+Run the Pest resource snapshots and existing PHPUnit tests with
 
 ```bash
-./vendor/bin/phpunit
+./vendor/bin/pest
 ```
 
 ## Example

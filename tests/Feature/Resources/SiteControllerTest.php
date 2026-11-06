@@ -6,21 +6,10 @@ namespace Tests\Feature\Resources;
 
 use App\Models\SocialiteUser;
 use App\Notifications\SiteAudit;
-use Baijunyao\LaravelTestSupport\Restful\TestDestroy;
-use Baijunyao\LaravelTestSupport\Restful\TestForceDelete;
-use Baijunyao\LaravelTestSupport\Restful\TestIndex;
-use Baijunyao\LaravelTestSupport\Restful\TestRestore;
-use Baijunyao\LaravelTestSupport\Restful\TestShow;
-use Baijunyao\LaravelTestSupport\Restful\TestStore;
-use Baijunyao\LaravelTestSupport\Restful\TestStoreValidation;
-use Baijunyao\LaravelTestSupport\Restful\TestUpdateValidation;
 use Notification;
 
-class SiteControllerTest extends TestCase
-{
-    use TestIndex, TestShow, TestStore, TestStoreValidation, TestUpdateValidation, TestDestroy, TestRestore, TestForceDelete;
-
-    protected $storeData = [
+beforeEach(function () {
+    $this->storeData = [
         'socialite_user_id' => 0,
         'name'              => 'Store',
         'description'       => 'Store',
@@ -28,7 +17,7 @@ class SiteControllerTest extends TestCase
         'audit'             => 1,
         'sort'              => 2,
     ];
-    protected $updateData = [
+    $this->updateData = [
         'socialite_user_id' => 1,
         'name'              => 'Update',
         'description'       => 'Update',
@@ -36,15 +25,64 @@ class SiteControllerTest extends TestCase
         'audit'             => 1,
         'sort'              => 2,
     ];
+});
 
-    public function testUpdate()
-    {
-        Notification::fake();
+test('testIndex', function () {
+    $this->snapshotIndex($this->parameter);
+});
 
-        $this->assertResponse(
-            $this->putJson(route($this->getRoute() . '.update', $this->updateId), $this->updateData)
-        );
+test('testShow', function () {
+    $this->snapshotShow($this->showId, $this->parameter);
+});
 
-        Notification::assertSentTo(SocialiteUser::find(1), SiteAudit::class);
-    }
-}
+test('testStore', function () {
+    $this->snapshotStore($this->storeData);
+});
+
+test('testStoreValidation', function () {
+    $this->snapshotStoreValidation();
+});
+
+test('testUpdateValidation', function () {
+    $this->snapshotUpdate($this->updateId, []);
+});
+
+test('testDestroy', function () {
+    $this->snapshotDelete($this->destroyId);
+});
+
+test('testRestore', function () {
+    $this->snapshotRestore($this->restoreId);
+});
+
+test('testForceDelete', function () {
+    $this->snapshotForceDelete($this->forceDeleteId);
+});
+
+test('testUpdate', function () {
+    Notification::fake();
+    $this->setupEmail();
+
+    expect($this->putJson(route($this->getRoute() . '.update', $this->updateId), $this->updateData))->toMatchSnapshot();
+
+    Notification::assertSentTo(SocialiteUser::find(1), SiteAudit::class);
+});
+
+test('testUpdateWithoutMailDoesNotSendAuditNotification', function () {
+    Notification::fake();
+    config(['mail.mailers.smtp.host' => '']);
+
+    $this->putJson(route($this->getRoute() . '.update', $this->updateId), $this->updateData)
+        ->assertOk();
+
+    Notification::assertNothingSent();
+    $this->assertDatabaseHas('sites', ['id' => $this->updateId, 'audit' => 1]);
+});
+
+test('testDeletedSiteCannotBeShownOrUpdated', function () {
+    $this->deleteJson(route('sites.destroy', $this->destroyId))->assertOk();
+    $this->assertSoftDeleted('sites', ['id' => $this->destroyId]);
+
+    $this->getJson(route('sites.show', $this->destroyId))->assertNotFound();
+    $this->putJson(route('sites.update', $this->destroyId), $this->updateData)->assertNotFound();
+});

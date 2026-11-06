@@ -16,7 +16,7 @@ class V15_0_0 extends Command
     public function handle(): int
     {
         Schema::table('comments', function (Blueprint $table) {
-            $table->boolean('is_audited')->default(0)->change();
+            $table->boolean('is_audited')->unsigned()->default(0)->change();
         });
 
         return 0;

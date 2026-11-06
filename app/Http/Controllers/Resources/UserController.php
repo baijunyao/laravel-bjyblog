@@ -4,10 +4,10 @@ declare(strict_types=1);
 
 namespace App\Http\Controllers\Resources;
 
-use App\Http\Resources\User as UserResource;
+use App\Http\Controllers\Resources\Concerns\Destroy;
+use App\Http\Resources\UserResource;
 use App\Models\User;
 use Auth;
-use Baijunyao\LaravelRestful\Traits\Destroy;
 use Baijunyao\LaravelRestful\Traits\ForceDelete;
 use Baijunyao\LaravelRestful\Traits\Index;
 use Baijunyao\LaravelRestful\Traits\Restore;
@@ -29,6 +29,6 @@ class UserController extends Controller
             $user = User::where('id', $id)->firstOrFail();
         }
 
-        return new UserResource($user);
+        return new UserResource($user, static::class);
     }
 }

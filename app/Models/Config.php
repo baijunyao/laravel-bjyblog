@@ -10,7 +10,7 @@ use Str;
 class Config extends ConfigSchema
 {
     /**
-     * @var array<int,string>
+     * @var list<string>
      */
     protected $fillable = [
         'name',

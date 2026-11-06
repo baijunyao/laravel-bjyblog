@@ -9,7 +9,7 @@ use App\Models\Schemas\ConsoleSchema;
 class Console extends ConsoleSchema
 {
     /**
-     * @var array<int,string>
+     * @var list<string>
      */
     protected $fillable = [
         'name',

@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace App\Support;
 
+use JsonException;
 use TencentCloud\Common\Credential;
 use TencentCloud\Common\Profile\ClientProfile;
 use TencentCloud\Common\Profile\HttpProfile;
@@ -34,7 +35,7 @@ class TencentTranslate
     }
 
     /**
-     * @throws \JsonException
+     * @throws JsonException
      */
     public function toEnglish(string $word): string
     {

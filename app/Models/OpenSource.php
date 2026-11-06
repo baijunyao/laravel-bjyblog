@@ -9,7 +9,7 @@ use App\Models\Schemas\OpenSourceSchema;
 class OpenSource extends OpenSourceSchema
 {
     /**
-     * @var array<int,string>
+     * @var list<string>
      */
     protected $fillable = [
         'sort',

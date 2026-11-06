@@ -6,11 +6,22 @@ namespace Tests;
 
 use App\Support\TencentTranslate;
 use ErrorException;
+use Illuminate\Foundation\Bootstrap\HandleExceptions;
 use Mockery;
+use Tests\Support\MatchesResponseSnapshots;
 
 abstract class TestCase extends \Baijunyao\LaravelTestSupport\TestCase
 {
     use CreatesApplication;
+    use MatchesResponseSnapshots;
+
+    public static function setUpBeforeClass(): void
+    {
+        parent::setUpBeforeClass();
+
+        // Clear the upstream extension's Laravel handlers before PHPUnit snapshots them.
+        HandleExceptions::flushState();
+    }
 
     protected function setUp(): void
     {

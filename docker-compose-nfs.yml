@@ -12,7 +12,7 @@ services:
       DOCUMENT_ROOT: /app/public
 
   php:
-    image: baijunyao/php:8.2-fpm-${APP_ENV}
+    image: registry.cn-beijing.aliyuncs.com/baijunyao/php:8.3-fpm-${APP_ENV}
     tty: true
     volumes:
       - "nfsmount:/app"

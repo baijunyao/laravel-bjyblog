@@ -17,6 +17,9 @@ use Spatie\Feed\Feedable;
 use Spatie\Feed\FeedItem;
 use Str;
 
+/**
+ * @property string $sub_title
+ */
 class Article extends ArticleSchema implements Feedable
 {
     use Searchable, CanBeLiked;
@@ -29,7 +32,7 @@ class Article extends ArticleSchema implements Feedable
     ];
 
     /**
-     * @var array<int,string>
+     * @var list<string>
      */
     protected $fillable = [
         'category_id',
@@ -66,16 +69,25 @@ class Article extends ArticleSchema implements Feedable
         return str_replace('<img src="/uploads/article', '<img src="' . cdn_url('uploads/article'), $value);
     }
 
+    /**
+     * @return BelongsTo<Category, $this>
+     */
     public function category(): BelongsTo
     {
         return $this->belongsTo(Category::class);
     }
 
+    /**
+     * @return BelongsToMany<Tag, $this>
+     */
     public function tags(): BelongsToMany
     {
         return $this->belongsToMany(Tag::class, 'article_tags');
     }
 
+    /**
+     * @return HasMany<ArticleHistory, $this>
+     */
     public function articleHistories(): HasMany
     {
         return $this->hasMany(ArticleHistory::class);

@@ -27,7 +27,7 @@ class AuthServiceProvider extends ServiceProvider
     {
         $this->registerPolicies();
 
-        Passport::ignoreMigrations();
-        Passport::routes();
+        Passport::$clientUuids = false;
+        Passport::enablePasswordGrant();
     }
 }

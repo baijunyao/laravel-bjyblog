@@ -14,7 +14,7 @@ class ConfigController extends Controller
 {
     use Index, Show, Update;
 
-    protected const PER_PAGE = 1000;
+    protected int $perPage = 1000;
 
     public function uploadQqQunOrCode(QqQunOrCode $request): JsonResponse
     {

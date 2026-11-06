@@ -4,29 +4,34 @@ declare(strict_types=1);
 
 namespace Tests\Feature\Resources;
 
-use Baijunyao\LaravelTestSupport\Restful\TestIndex;
-use Baijunyao\LaravelTestSupport\Restful\TestShow;
-use Baijunyao\LaravelTestSupport\Restful\TestUpdate;
 use Illuminate\Http\UploadedFile;
 
-class ConfigControllerTest extends TestCase
-{
-    use TestIndex, TestShow, TestUpdate;
-
-    protected $showId     = 101;
-    protected $updateId   = 101;
-    protected $updateData = [
+beforeEach(function () {
+    $this->showId     = 101;
+    $this->updateId   = 101;
+    $this->updateData = [
         'value' => 'Update',
     ];
+});
 
-    public function testUploadQqQunOrCode()
-    {
-        $response = $this->json('POST', '/api/configs/uploadQqQunOrCode', [
-            'file' => UploadedFile::fake()->image('photo1.jpg'),
-        ]);
+test('testIndex', function () {
+    $this->snapshotIndex($this->parameter);
+});
 
-        $path = json_decode($response->getContent(), true)['url'];
+test('testShow', function () {
+    $this->snapshotShow($this->showId, $this->parameter);
+});
 
-        static::assertFileExists(public_path($path));
-    }
-}
+test('testUpdate', function () {
+    $this->snapshotUpdate($this->updateId, $this->updateData);
+});
+
+test('testUploadQqQunOrCode', function () {
+    $response = $this->json('POST', '/api/configs/uploadQqQunOrCode', [
+        'file' => UploadedFile::fake()->image('photo1.jpg'),
+    ]);
+
+    $path = json_decode($response->getContent(), true)['url'];
+
+    $this->assertFileExists(public_path($path));
+});

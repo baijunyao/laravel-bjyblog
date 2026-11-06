@@ -9,7 +9,7 @@ use App\Models\Schemas\SocialiteClientSchema;
 class SocialiteClient extends SocialiteClientSchema
 {
     /**
-     * @var array<int,string>
+     * @var list<string>
      */
     protected $fillable = [
         'name',

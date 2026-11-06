@@ -4,7 +4,7 @@ declare(strict_types=1);
 
 namespace App\Http\Controllers\Resources;
 
-use Baijunyao\LaravelRestful\Traits\Destroy;
+use App\Http\Controllers\Resources\Concerns\Destroy;
 use Baijunyao\LaravelRestful\Traits\ForceDelete;
 use Baijunyao\LaravelRestful\Traits\Index;
 use Baijunyao\LaravelRestful\Traits\Restore;
@@ -16,11 +16,17 @@ class NoteController extends Controller
 {
     use Index, Show, Store, Update, Destroy, Restore, ForceDelete;
 
-    protected const FILTERS = [
+    /**
+     * @var list<string>
+     */
+    protected array $allowedFilters = [
         'content',
     ];
 
-    protected const SORTS = [
+    /**
+     * @var list<string>
+     */
+    protected array $allowedSorts = [
         'created_at',
     ];
 }

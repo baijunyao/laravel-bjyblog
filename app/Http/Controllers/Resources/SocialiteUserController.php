@@ -4,9 +4,9 @@ declare(strict_types=1);
 
 namespace App\Http\Controllers\Resources;
 
-use App\Http\Resources\SocialiteUser as SocialiteUserResource;
+use App\Http\Controllers\Resources\Concerns\Destroy;
+use App\Http\Resources\SocialiteUserResource;
 use App\Models\SocialiteUser;
-use Baijunyao\LaravelRestful\Traits\Destroy;
 use Baijunyao\LaravelRestful\Traits\ForceDelete;
 use Baijunyao\LaravelRestful\Traits\Index;
 use Baijunyao\LaravelRestful\Traits\Restore;
@@ -16,11 +16,17 @@ class SocialiteUserController extends Controller
 {
     use Index, Update, Destroy, Restore, ForceDelete;
 
-    protected const FILTERS = [
+    /**
+     * @var list<string>
+     */
+    protected array $allowedFilters = [
         'name',
     ];
 
-    protected const SORTS = [
+    /**
+     * @var list<string>
+     */
+    protected array $allowedSorts = [
         'created_at',
     ];
 
@@ -35,6 +41,6 @@ class SocialiteUserController extends Controller
             $socialite_user = SocialiteUser::where('id', $id)->firstOrFail();
         }
 
-        return new SocialiteUserResource($socialite_user);
+        return new SocialiteUserResource($socialite_user, static::class);
     }
 }

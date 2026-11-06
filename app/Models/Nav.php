@@ -9,7 +9,7 @@ use App\Models\Schemas\NavSchema;
 class Nav extends NavSchema
 {
     /**
-     * @var array<int,string>
+     * @var list<string>
      */
     protected $fillable = [
         'name',

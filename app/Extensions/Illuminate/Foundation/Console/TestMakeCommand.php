@@ -6,11 +6,18 @@ namespace App\Extensions\Illuminate\Foundation\Console;
 
 use App;
 use Illuminate\Foundation\Console\TestMakeCommand as BaseTestMakeCommand;
-use Symfony\Component\Console\Input\InputOption;
 
 class TestMakeCommand extends BaseTestMakeCommand
 {
     public const TEST_PATH_IN_STORAGE = 'framework/testing/tests';
+
+    protected $signature = 'make:test
+        {name : The name of the test}
+        {--f|force : Create the test even if it already exists}
+        {--u|unit : Create a unit test}
+        {--pest : Create a Pest test}
+        {--phpunit : Create a PHPUnit test}
+        {--c|command : Create a command test}';
 
     /**
      * {@inheritdoc}
@@ -43,15 +50,5 @@ class TestMakeCommand extends BaseTestMakeCommand
         return $this->option('command')
             ? $this->resolveStubPath('/stubs/test.command.stub')
             : parent::getStub();
-    }
-
-    /**
-     * @return array<int,array<int,string|int>>
-     */
-    protected function getOptions()
-    {
-        return array_merge(parent::getOptions(), [
-            ['command', 'c', InputOption::VALUE_NONE, 'Create a command test.'],
-        ]);
     }
 }

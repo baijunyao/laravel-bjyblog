@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace App\Providers;
 
 use App\Extensions\LaravelIdeHelper\Console\ModelsCommand;
+use Barryvdh\LaravelIdeHelper\Console\ModelsCommand as BaseModelsCommand;
 use Illuminate\Support\ServiceProvider;
 
 class ExtensionServiceProvider extends ServiceProvider
@@ -29,8 +30,8 @@ class ExtensionServiceProvider extends ServiceProvider
             return new \App\Extensions\Illuminate\Foundation\Console\TestMakeCommand($app['files']);
         });
 
-        $this->app->extend('command.ide-helper.models', function ($command, $app) {
-            return new ModelsCommand($app['files']);
+        $this->app->extend(BaseModelsCommand::class, function ($command, $app) {
+            return $app->make(ModelsCommand::class);
         });
     }
 }

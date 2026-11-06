@@ -1,8 +1,11 @@
 includes:
-    - ./vendor/nunomaduro/larastan/extension.neon
+    - ./vendor/larastan/larastan/extension.neon
     - phpstan-baseline.neon
 parameters:
-    level: max
+    stubFiles:
+        - phpstan-stubs/nestedset.stub
+    # PHPStan 1.x max was level 9; retain the existing check level.
+    level: 9
     paths:
         - app
         - config

@@ -1,0 +1,42 @@
+<?php
+
+namespace Kalnoy\Nestedset;
+
+/**
+ * @template TModel of \Illuminate\Database\Eloquent\Model
+ * @extends \Illuminate\Database\Eloquent\Builder<TModel>
+ */
+class QueryBuilder extends \Illuminate\Database\Eloquent\Builder
+{
+    /**
+     * @param string $as
+     * @return $this
+     */
+    public function withDepth($as = 'depth') {}
+
+    /** @return Collection<int, TModel> */
+    public function get($columns = ['*']) {}
+}
+
+/**
+ * @template TKey of array-key
+ * @template TModel of \Illuminate\Database\Eloquent\Model
+ * @extends \Illuminate\Database\Eloquent\Collection<TKey, TModel>
+ */
+class Collection extends \Illuminate\Database\Eloquent\Collection
+{
+    /**
+     * @param mixed $root
+     * @return static
+     */
+    public function toFlatTree($root = false) {}
+}
+
+trait NodeTrait
+{
+    /** @return QueryBuilder<static> */
+    public function newEloquentBuilder($query) {}
+
+    /** @return Collection<int, static> */
+    public function newCollection(array $models = []) {}
+}

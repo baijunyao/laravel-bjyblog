@@ -4,7 +4,7 @@ declare(strict_types=1);
 
 namespace App\Http\Controllers\Resources;
 
-use Baijunyao\LaravelRestful\Traits\Destroy;
+use App\Http\Controllers\Resources\Concerns\Destroy;
 use Baijunyao\LaravelRestful\Traits\ForceDelete;
 use Baijunyao\LaravelRestful\Traits\Index;
 use Baijunyao\LaravelRestful\Traits\Restore;

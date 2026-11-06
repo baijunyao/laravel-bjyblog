@@ -4,21 +4,38 @@ declare(strict_types=1);
 
 namespace Tests\Feature\Resources;
 
-use Baijunyao\LaravelTestSupport\Restful\TestDestroy;
-use Baijunyao\LaravelTestSupport\Restful\TestForceDelete;
-use Baijunyao\LaravelTestSupport\Restful\TestIndex;
-use Baijunyao\LaravelTestSupport\Restful\TestRestore;
-use Baijunyao\LaravelTestSupport\Restful\TestShow;
-use Baijunyao\LaravelTestSupport\Restful\TestUpdate;
-use Baijunyao\LaravelTestSupport\Restful\TestUpdateValidation;
-
-class UserControllerTest extends TestCase
-{
-    use TestIndex, TestShow, TestUpdate, TestUpdateValidation, TestDestroy, TestRestore, TestForceDelete;
-
-    protected $updateData = [
+beforeEach(function () {
+    $this->updateData = [
         'name'     => 'update',
         'email'    => 'update@example.com',
         'password' => 'abc123',
     ];
-}
+});
+
+test('testIndex', function () {
+    $this->snapshotIndex($this->parameter);
+});
+
+test('testShow', function () {
+    $this->snapshotShow($this->showId, $this->parameter);
+});
+
+test('testUpdate', function () {
+    $this->snapshotUpdate($this->updateId, $this->updateData);
+});
+
+test('testUpdateValidation', function () {
+    $this->snapshotUpdate($this->updateId, []);
+});
+
+test('testDestroy', function () {
+    $this->snapshotDelete($this->destroyId);
+});
+
+test('testRestore', function () {
+    $this->snapshotRestore($this->restoreId);
+});
+
+test('testForceDelete', function () {
+    $this->snapshotForceDelete($this->forceDeleteId);
+});

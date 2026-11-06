@@ -9,7 +9,7 @@ use App\Models\Schemas\SiteSchema;
 class Site extends SiteSchema
 {
     /**
-     * @var array<int,string>
+     * @var list<string>
      */
     protected $fillable = [
         'socialite_user_id',
@@ -24,7 +24,7 @@ class Site extends SiteSchema
     ];
 
     /**
-     * @return \Illuminate\Database\Eloquent\Relations\BelongsTo
+     * @return \Illuminate\Database\Eloquent\Relations\BelongsTo<SocialiteUser, $this>
      */
     public function socialiteUser()
     {

@@ -4,19 +4,8 @@ declare(strict_types=1);
 
 namespace Tests\Feature\Resources;
 
-use Baijunyao\LaravelTestSupport\Restful\TestDestroy;
-use Baijunyao\LaravelTestSupport\Restful\TestForceDelete;
-use Baijunyao\LaravelTestSupport\Restful\TestIndex;
-use Baijunyao\LaravelTestSupport\Restful\TestRestore;
-use Baijunyao\LaravelTestSupport\Restful\TestShow;
-use Baijunyao\LaravelTestSupport\Restful\TestUpdate;
-use Baijunyao\LaravelTestSupport\Restful\TestUpdateValidation;
-
-class SocialiteUserControllerTest extends TestCase
-{
-    use TestIndex, TestShow, TestUpdate, TestUpdateValidation, TestDestroy, TestRestore, TestForceDelete;
-
-    protected $updateData = [
+beforeEach(function () {
+    $this->updateData = [
         'socialite_client_id'          => 2,
         'name'                         => '编辑',
         'avatar'                       => '/uploads/article/default.jpg',
@@ -27,4 +16,32 @@ class SocialiteUserControllerTest extends TestCase
         'email'                        => 'update@baijunyao.com',
         'is_admin'                     => 1,
     ];
-}
+});
+
+test('testIndex', function () {
+    $this->snapshotIndex($this->parameter);
+});
+
+test('testShow', function () {
+    $this->snapshotShow($this->showId, $this->parameter);
+});
+
+test('testUpdate', function () {
+    $this->snapshotUpdate($this->updateId, $this->updateData);
+});
+
+test('testUpdateValidation', function () {
+    $this->snapshotUpdate($this->updateId, []);
+});
+
+test('testDestroy', function () {
+    $this->snapshotDelete($this->destroyId);
+});
+
+test('testRestore', function () {
+    $this->snapshotRestore($this->restoreId);
+});
+
+test('testForceDelete', function () {
+    $this->snapshotForceDelete($this->forceDeleteId);
+});
