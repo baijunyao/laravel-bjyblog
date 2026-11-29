@@ -1,0 +1,23 @@
+services:
+  traefik:
+    image: traefik:v3.5
+    container_name: traefik
+    restart: unless-stopped
+    ports:
+      - "80:80"
+      - "443:443"
+      - "8080:8080"
+    volumes:
+      - ./traefik.yml:/etc/traefik/traefik.yml:ro
+      - ./dynamic:/etc/traefik/dynamic:ro
+      - ./certs/ssl.crt:/certs/ssl.crt:ro
+      - ./certs/ssl.key:/certs/ssl.key:ro
+    extra_hosts:
+      - "host.docker.internal:host-gateway"
+    networks:
+      - traefik
+
+networks:
+  traefik:
+    name: traefik
+    external: true

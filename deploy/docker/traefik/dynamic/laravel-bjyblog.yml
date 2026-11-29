@@ -1,0 +1,14 @@
+http:
+  routers:
+    laravel-bjyblog:
+      rule: "Host(`laravel-bjyblog.local.gd`)"
+      entryPoints:
+        - websecure
+      tls: true
+      service: laravel-bjyblog
+
+  services:
+    laravel-bjyblog:
+      loadBalancer:
+        servers:
+          - url: "http://laravel-bjyblog-nginx:80"

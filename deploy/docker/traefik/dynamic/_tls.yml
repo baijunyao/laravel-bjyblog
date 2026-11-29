@@ -1,0 +1,6 @@
+tls:
+  stores:
+    default:
+      defaultCertificate:
+        certFile: /certs/ssl.crt
+        keyFile: /certs/ssl.key

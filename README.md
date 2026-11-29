@@ -29,6 +29,27 @@
 
 [English](https://baijunyao.com/docs/laravel-bjyblog/en) [中文文档](https://baijunyao.com/docs/laravel-bjyblog)  
 
+## Local Development with Docker Compose
+
+Prepare `.env` with `APP_ENV=local`, `APP_URL=https://laravel-bjyblog.local.gd`,
+and your host MySQL/Redis settings. Run from the project root:
+
+```bash
+# First-time setup (requires mkcert)
+docker network create traefik
+mkcert -install
+mkcert -cert-file deploy/docker/traefik/certs/ssl.crt \
+  -key-file deploy/docker/traefik/certs/ssl.key "*.local.gd" localhost 127.0.0.1
+
+# Start Traefik, then the application
+docker compose -f deploy/docker/traefik/docker-compose.yml up -d
+docker compose up -d
+```
+
+Stop any existing `dev-infra` Traefik before switching.
+Open [the blog](https://laravel-bjyblog.local.gd) or
+[Traefik Dashboard](http://localhost:8080).
+
 ## Filament Admin
 
 The admin panel is part of this Laravel application and is available at `/admin`.
