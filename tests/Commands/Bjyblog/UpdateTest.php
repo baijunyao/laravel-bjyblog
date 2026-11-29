@@ -23,4 +23,16 @@ class UpdateTest extends TestCase
             ]);
         });
     }
+
+    public function testUpdatesPreserveRecordsForRetiredCommands(): void
+    {
+        $retiredCommand = 'App\\Console\\Commands\\Upgrade\\V18_0_0';
+        Console::create(['name' => $retiredCommand]);
+        $count = Console::count();
+
+        $this->artisan('bjyblog:update')->assertSuccessful();
+
+        $this->assertDatabaseHas('consoles', ['name' => $retiredCommand]);
+        static::assertSame($count, Console::count());
+    }
 }

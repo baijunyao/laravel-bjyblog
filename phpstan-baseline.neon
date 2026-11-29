@@ -511,48 +511,6 @@ parameters:
 			path: app/Http/Controllers/Home/FeedController.php
 
 		-
-			message: '#^Parameter \#2 \$tag_ids of method App\\Models\\ArticleTag\:\:addTagIds\(\) expects array\<int, int\>, mixed given\.$#'
-			identifier: argument.type
-			count: 2
-			path: app/Http/Controllers/Resources/ArticleController.php
-
-		-
-			message: '#^Argument of an invalid type mixed supplied for foreach, only iterables are supported\.$#'
-			identifier: foreach.nonIterable
-			count: 1
-			path: app/Http/Controllers/Resources/ArticleImageController.php
-
-		-
-			message: '#^Parameter \#2 \$options of method Illuminate\\Http\\UploadedFile\:\:store\(\) expects array\|string, mixed given\.$#'
-			identifier: argument.type
-			count: 1
-			path: app/Http/Controllers/Resources/ArticleImageController.php
-
-		-
-			message: '#^Argument of an invalid type mixed supplied for foreach, only iterables are supported\.$#'
-			identifier: foreach.nonIterable
-			count: 1
-			path: app/Http/Controllers/Resources/ConfigController.php
-
-		-
-			message: '#^Parameter \#2 \$options of method Illuminate\\Http\\UploadedFile\:\:store\(\) expects array\|string, mixed given\.$#'
-			identifier: argument.type
-			count: 1
-			path: app/Http/Controllers/Resources/ConfigController.php
-
-		-
-			message: '#^PHPDoc tag @var with type string is not subtype of native type 200\|201\|202\|203\.$#'
-			identifier: varTag.nativeType
-			count: 1
-			path: app/Http/Requests/Config/Update.php
-
-		-
-			message: '#^Parameter \#2 \$haystack of function in_array expects array, mixed given\.$#'
-			identifier: argument.type
-			count: 2
-			path: app/Http/Requests/Config/Update.php
-
-		-
 			message: '#^Method App\\Models\\Article\:\:getFeedItems\(\) return type with generic class Illuminate\\Database\\Eloquent\\Collection does not specify its types\: TKey, TModel$#'
 			identifier: missingType.generics
 			count: 1

@@ -137,9 +137,6 @@ jobs:
           cp .env.actions .env
           composer install
           php artisan key:generate
-          php artisan passport:keys
-          chmod 600 storage/oauth-private.key
-          chmod 660 storage/oauth-public.key
           php artisan migrate
           php artisan db:seed
           php artisan storage:link --relative
@@ -178,9 +175,6 @@ jobs:
           cp .env.actions .env
           composer install
           php artisan key:generate
-          php artisan passport:keys
-          chmod 600 storage/oauth-private.key
-          chmod 660 storage/oauth-public.key
           php artisan migrate
           php artisan db:seed
           php artisan storage:link --relative

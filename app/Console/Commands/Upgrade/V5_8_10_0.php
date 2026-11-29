@@ -28,8 +28,6 @@ class V5_8_10_0 extends Command
             'updated_at'             => '2019-06-29 20:35:12',
         ]);
 
-        $this->call('passport:keys');
-
         return 0;
     }
 }

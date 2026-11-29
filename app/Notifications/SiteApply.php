@@ -40,6 +40,6 @@ class SiteApply extends Notification implements ShouldQueue
     {
         return (new MailMessage())
             ->line(translate('Someone applied for a recommendation blog.'))
-            ->action(translate('Click for details.'), url('admin/site/index'));
+            ->action(translate('Click for details.'), url('admin/sites'));
     }
 }

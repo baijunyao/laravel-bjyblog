@@ -17,22 +17,22 @@
         }
     ],
     "require": {
+        "php": "^8.3.36",
         "algolia/algoliasearch-client-php": "^4.50",
         "alphasnow/aliyun-oss-laravel": "^4.9",
         "baidu/aip-sdk": "dev-master#84e5936eb6426b4cc9d9a96848568b9dd527b4a0",
-        "baijunyao/laravel-restful": "^13.0",
         "baijunyao/laravel-scout-elasticsearch": "^6.0",
         "baijunyao/laravel-support": "^2.0",
         "composer/semver": "^3.0",
         "diglactic/laravel-breadcrumbs": "^10.1",
         "ezyang/htmlpurifier": "^4.16",
+        "filament/filament": "^5.0",
         "graham-campbell/markdown": "^16.1",
         "guzzlehttp/guzzle": "^7.2",
         "intervention/image": "^2.4",
         "jenssegers/agent": "^2.6",
         "kalnoy/nestedset": "^7.0",
         "laravel/framework": "^13.39",
-        "laravel/passport": "^13.10",
         "laravel/socialite": "^5.0",
         "laravel/tinker": "^3.0",
         "league/html-to-markdown": "^4.6",
@@ -40,7 +40,6 @@
         "monolog/monolog": "^3.12",
         "overtrue/laravel-follow": "^1.1",
         "paquettg/php-html-parser": "^2.1",
-        "php": "^8.3.36",
         "predis/predis": "^3.0",
         "sentry/sentry-laravel": "^4.29",
         "socialiteproviders/qq": "^4.1",
@@ -92,6 +91,7 @@
         "post-autoload-dump": [
             "Illuminate\\Foundation\\ComposerScripts::postAutoloadDump",
             "@php artisan package:discover --ansi",
+            "@php artisan filament:upgrade",
             "@php artisan vendor:publish --tag=feed-assets --ansi --force"
         ],
         "post-update-cmd": [
@@ -130,7 +130,6 @@
     },
     "config": {
         "allow-plugins": {
-            "php-http/discovery": true,
             "pestphp/pest-plugin": true
         },
         "optimize-autoloader": true,

@@ -331,13 +331,6 @@ class ConsolesTableSeeder extends Seeder
                 'updated_at' => '2022-06-15 20:16:00',
                 'deleted_at' => null,
             ],
-            [
-                'id'         => 47,
-                'name'       => 'App\Console\Commands\Upgrade\V18_0_0',
-                'created_at' => '2026-11-29 00:00:00',
-                'updated_at' => '2026-11-29 00:00:00',
-                'deleted_at' => null,
-            ],
         ]);
     }
 }

@@ -34,7 +34,7 @@ class Authenticate extends Middleware
     protected function unauthenticated($request, array $guards)
     {
         if (current($guards) === 'admin') {
-            $redirect_to = $request->expectsJson() === false ? url('admin/login/index') : null;
+            $redirect_to = $request->expectsJson() === false ? url('admin/login') : null;
         } else {
             $redirect_to = $this->redirectTo($request);
         }

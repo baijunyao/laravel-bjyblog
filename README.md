@@ -29,9 +29,48 @@
 
 [English](https://baijunyao.com/docs/laravel-bjyblog/en) [中文文档](https://baijunyao.com/docs/laravel-bjyblog)  
 
+## Filament Admin
+
+The admin panel is part of this Laravel application and is available at `/admin`.
+It replaces the separate `laravel-bjyblog-admin` frontend and uses the existing
+administrator accounts in `users` (the `admin` session guard). Blog visitors
+in `socialite_users` do not have access to this panel.
+
+```bash
+composer install
+php artisan storage:link --relative
+```
+
+Use a relative link so `public/uploads` works on both the host and in Docker.
+To replace an existing absolute link, add `--force` to the command above.
+
+Composer publishes the Filament assets automatically. If Composer scripts were
+disabled, run `php artisan filament:upgrade` before opening the panel. Existing
+installations use their current database and settings; no data migration or
+re-seeding is needed. On a fresh installation, follow the usual database setup
+and create an administrator with `php artisan make:filament-user`.
+
+The panel includes article editing with Markdown and image uploads, categories,
+tags, comment moderation, navigation, links, recommended blogs, notes, open-source
+projects, administrators, third-party users and login credentials, website
+settings, cloud service settings, and a statistics dashboard. Supported content
+resources include a recycle bin with restore and permanent-delete actions.
+
+Settings update the existing `configs` entries by name. Uploads use
+`bjyblog.upload_disks` and preserve `/uploads/...` paths. Article model events
+continue to generate HTML, excerpts, covers, history, search updates, and sitemap
+jobs. Configure the existing queue, storage, mail, and search services as usual.
+
+When switching an existing deployment, remove its old compiled `public/admin`
+directory so Nginx passes `/admin` to Laravel. Do not deploy the old frontend build
+into that directory again. Filament's JS, CSS, and fonts are published separately
+under `public/js/filament`, `public/css/filament`, and `public/fonts/filament`.
+Nginx must pass dynamic Livewire script requests to Laravel as well; the bundled
+Helm configuration includes this fallback.
+
 ## Testing
 
-Run the Pest resource snapshots and existing PHPUnit tests with
+Run the Filament, frontend, and existing PHPUnit tests with
 
 ```bash
 ./vendor/bin/pest

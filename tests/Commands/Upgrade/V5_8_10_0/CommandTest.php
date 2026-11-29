@@ -8,7 +8,7 @@ class CommandTest extends \Tests\Commands\Upgrade\TestCase
 {
     public function testCommand()
     {
-        $this->artisan('upgrade:v5.8.10.0');
+        $this->artisan('upgrade:v5.8.10.0')->assertSuccessful();
 
         $this->assertDatabaseHas('oauth_clients', [
             'id'                     => 1,
@@ -22,8 +22,5 @@ class CommandTest extends \Tests\Commands\Upgrade\TestCase
             'created_at'             => '2019-06-29 20:35:12',
             'updated_at'             => '2019-06-29 20:35:12',
         ]);
-
-        static::assertFileExists(storage_path('oauth-private.key'));
-        static::assertFileExists(storage_path('oauth-public.key'));
     }
 }

@@ -30,6 +30,8 @@ data:
         }
 
         location ~ .*\.(js|css)?$ {
+            # Livewire serves its JavaScript through Laravel.
+            try_files $uri /index.php?$query_string;
             expires 1d;
             access_log off;
             add_header Cache-Control public;

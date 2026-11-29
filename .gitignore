@@ -2,6 +2,9 @@
 /public/hot
 /public/storage
 /public/vendor/feed
+/public/css/filament
+/public/js/filament
+/public/fonts/filament
 /storage/*.key
 /vendor
 .env

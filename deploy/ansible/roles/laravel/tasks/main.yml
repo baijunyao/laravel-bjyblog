@@ -469,18 +469,6 @@
     pod: '{{ php_deployment.resources.0.metadata.name }}'
     command: php artisan storage:link
 
-- name: Check that the oauth-private.key exists
-  ansible.builtin.stat:
-    path: /laravel-bjyblog/site/storage/oauth-private.key
-  register: oauth_key_stat
-
-- name: Execute php artisan passport:keys
-  when: not oauth_key_stat.stat.exists
-  kubernetes.core.k8s_exec:
-    namespace: blog
-    pod: '{{ php_deployment.resources.0.metadata.name }}'
-    command: php artisan passport:keys
-
 - name: Change path ownership and group to www-data
   ansible.builtin.file:
     path: /laravel-bjyblog/site
@@ -501,14 +489,6 @@
     -exec chmod -c 0644 {} \;
   register: chmod_result
   changed_when: "chmod_result.stdout != \"\""
-
-- name: Ensure Passport keys have compatible permissions
-  ansible.builtin.file:
-    path: '/laravel-bjyblog/site/storage/{{ item.name }}'
-    mode: '{{ item.mode }}'
-  loop:
-    - {name: oauth-private.key, mode: '0600'}
-    - {name: oauth-public.key, mode: '0660'}
 
 - name: Ensure public are 0775
   ansible.builtin.file:

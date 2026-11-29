@@ -1,5 +1,10 @@
 const mix = require('laravel-mix');
 
+// The bundled desktop notifier only supports Intel Macs.
+if (process.platform === 'darwin' && process.arch === 'arm64') {
+    mix.disableNotifications();
+}
+
 /*
  |--------------------------------------------------------------------------
  | Mix Asset Management

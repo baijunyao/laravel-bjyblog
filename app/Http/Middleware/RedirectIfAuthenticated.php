@@ -26,7 +26,7 @@ class RedirectIfAuthenticated
         foreach ($guards as $guard) {
             if (Auth::guard($guard)->check()) {
                 if ($guard === 'admin') {
-                    return redirect(url('admin/index/index'));
+                    return redirect(url('admin'));
                 } else {
                     return redirect(RouteServiceProvider::HOME);
                 }

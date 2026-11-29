@@ -16,7 +16,9 @@ class SiteObserver extends BaseObserver
         $socialiteUser = auth()->guard('socialite')->user();
 
         $site->socialite_user_id = $socialiteUser->id ?? 0;
-        $site->sort              = intval(Site::orderBy('sort', 'desc')->limit(1)->value('sort')) + 1;
+        if (! $site->isDirty('sort')) {
+            $site->sort = intval(Site::orderBy('sort', 'desc')->limit(1)->value('sort')) + 1;
+        }
     }
 
     public function created(Site $site): void
@@ -31,9 +33,9 @@ class SiteObserver extends BaseObserver
         if(! $site->isDirty('deleted_at')) {
             // $site->audit is string
             if ($site->isDirty('audit') && intval($site->audit) === 1) {
-                assert($site->socialiteUser instanceof SocialiteUser);
-
-                $site->socialiteUser->notify(new SiteAudit());
+                if ($site->socialiteUser instanceof SocialiteUser) {
+                    $site->socialiteUser->notify(new SiteAudit());
+                }
             }
         }
     }

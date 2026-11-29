@@ -5,8 +5,10 @@ declare(strict_types=1);
 namespace App\Models;
 
 use App\Models\Schemas\UserSchema;
+use Filament\Models\Contracts\FilamentUser;
+use Filament\Panel;
 
-class User extends UserSchema
+class User extends UserSchema implements FilamentUser
 {
     /**
      * The attributes that are mass assignable.
@@ -40,6 +42,11 @@ class User extends UserSchema
     protected $casts = [
         'email_verified_at' => 'datetime',
     ];
+
+    public function canAccessPanel(Panel $panel): bool
+    {
+        return $panel->getId() === 'admin' && $this->exists && !$this->trashed();
+    }
 
     /**
      * @param string $password
